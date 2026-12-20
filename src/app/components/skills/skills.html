@@ -1,1 +1,12 @@
-<p>skills works!</p>
+<section class="skills-section" aria-label="Tecnologias">
+    <ul class="skills-list">
+        @for (skill of skills; track skill.name) {
+            <li class="skill-item">
+                <div class="skill-icon">
+                    <fa-icon [icon]="skill.icon" [attr.aria-label]="skill.name"></fa-icon>
+                </div>
+                <span>{{ skill.name }}</span>
+            </li>
+        }
+    </ul>
+</section>
