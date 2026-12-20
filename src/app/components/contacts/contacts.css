@@ -1,7 +1,10 @@
 .contacts-section {
     position: relative;
-    overflow: hidden;
-    padding: 42px 24px 64px;
+    isolation: isolate;
+    width: min(100% - 48px, 1120px);
+    margin: 32px auto 64px;
+    padding: clamp(40px, 7vw, 72px) 24px;
+    background: transparent;
     color: #fff;
     text-align: center;
 }
@@ -9,22 +12,25 @@
 .contacts-section::before {
     position: absolute;
     z-index: -1;
-    right: -80px;
-    bottom: -180px;
-    width: 420px;
-    height: 420px;
+    top: 50%;
+    left: 50%;
+    width: min(680px, 90%);
+    height: 320px;
     border-radius: 50%;
     background: var(--fundo-shadown);
     content: "";
     filter: blur(110px);
+    opacity: 0.8;
     pointer-events: none;
+    transform: translate(-50%, -50%);
 }
 
 .contacts-section h1 {
-    margin: 0 0 14px;
+    margin: 0 0 16px;
     font-family: var(--font-titulo);
-    font-size: clamp(26px, 4vw, 36px);
+    font-size: clamp(30px, 5vw, 46px);
     font-weight: 600;
+    animation: portfolio-fade-up 0.7s ease-out both;
 }
 
 .contacts-section h1 span {
@@ -32,12 +38,13 @@
 }
 
 .contacts-section p {
-    max-width: 680px;
+    max-width: 620px;
     margin: 0 auto;
     color: #dedede;
     font-family: var(--font-texto);
     font-size: 14px;
     line-height: 1.7;
+    animation: portfolio-fade-up 0.7s ease-out 0.12s both;
 }
 
 .contact-actions {
@@ -46,6 +53,7 @@
     justify-content: center;
     gap: 12px;
     margin-top: 24px;
+    animation: portfolio-fade-up 0.7s ease-out 0.24s both;
 }
 
 .contact-button {
@@ -53,27 +61,47 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 40px;
-    padding: 0 16px;
+    min-height: 46px;
+    padding: 0 20px;
     border: 1px solid var(--cor-primaria);
     border-radius: 999px;
     background: var(--cor-primaria);
     color: #21152f;
     font-family: var(--font-texto);
-    font-size: 12px;
+    font-size: 13px;
     text-decoration: none;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.contact-button:hover {
-    transform: translateY(-2px);
+.contact-button:first-child {
     background: transparent;
     color: #fff;
 }
 
+.contact-button:hover {
+    transform: translateY(-2px);
+    background: var(--cor-primaria);
+    color: #fff;
+}
+
+.contact-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.contact-button fa-icon:last-child {
+    transition: transform 0.2s ease;
+}
+
+.contact-button:hover fa-icon:last-child {
+    transform: translateX(3px);
+}
+
 @media (max-width: 480px) {
     .contacts-section {
-        padding: 36px 20px 48px;
+        width: min(100% - 40px, 1120px);
+        margin: 24px auto 48px;
+        padding: 40px 20px;
     }
 
     .desktop-break {

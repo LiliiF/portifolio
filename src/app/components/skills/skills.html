@@ -1,12 +1,49 @@
 <section class="skills-section" aria-label="Tecnologias">
-    <ul class="skills-list">
-        @for (skill of skills; track skill.name) {
-            <li class="skill-item">
-                <div class="skill-icon">
-                    <fa-icon [icon]="skill.icon" [attr.aria-label]="skill.name"></fa-icon>
-                </div>
+    <h2 class="skills-heading">Front-end</h2>
+    <ul class="frontend-grid" aria-label="Tecnologias front-end">
+        @for (skill of frontendSkills; track skill.name) {
+            <li class="skill-card frontend-card">
+                <fa-icon [icon]="skill.icon" aria-hidden="true"></fa-icon>
                 <span>{{ skill.name }}</span>
             </li>
         }
     </ul>
+
+    <div class="skill-categories">
+        <section class="skill-category" aria-labelledby="backend-title">
+            <h3 id="backend-title">Back-end</h3>
+            <ul class="category-list">
+                @for (skill of backendSkills; track skill.name) {
+                    <li class="skill-card category-card">
+                        <fa-icon [icon]="skill.icon" aria-hidden="true"></fa-icon>
+                        <span>{{ skill.name }}</span>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="skill-category" aria-labelledby="database-title">
+            <h3 id="database-title">Banco de dados</h3>
+            <ul class="category-list">
+                @for (skill of databaseSkills; track skill.name) {
+                    <li class="skill-card category-card">
+                        <fa-icon [icon]="skill.icon" aria-hidden="true"></fa-icon>
+                        <span>{{ skill.name }}</span>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="skill-category skill-category--tools" aria-labelledby="tools-title">
+            <h3 id="tools-title">Ferramentas</h3>
+            <ul class="category-list">
+                @for (skill of toolSkills; track skill.name) {
+                    <li class="skill-card category-card">
+                        <fa-icon [icon]="skill.icon" aria-hidden="true"></fa-icon>
+                        <span>{{ skill.name }}</span>
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
 </section>

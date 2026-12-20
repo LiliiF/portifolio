@@ -9,33 +9,44 @@
     grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
     align-items: center;
     gap: clamp(24px, 8vw, 100px);
-    padding: 0 0 40px;
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid rgb(190 139 255 / 22%);
+    border-radius: 22px;
+    background: linear-gradient(125deg, rgb(43 39 48 / 94%), rgb(31 29 34 / 88%));
+    box-shadow: 0 16px 42px rgb(0 0 0 / 16%);
 }
 
 .about-copy {
+    padding-left: 22px;
+    border-left: 2px solid var(--cor-primaria);
     max-width: 640px;
     margin: 0;
     color: #e2e2e2;
     font-family: var(--font-texto);
-    font-size: 15px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.9;
+    animation: portfolio-fade-up 0.7s ease-out both;
 }
 
 .about-links {
     display: grid;
-    gap: 12px;
+    gap: 10px;
+    animation: portfolio-fade-up 0.7s ease-out 0.15s both;
 }
 
 .about-links a {
     display: flex;
     align-items: center;
     gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
     color: #e2e2e2;
     font-family: var(--font-texto);
-    font-size: 18px;
+    font-size: 14px;
     text-decoration: none;
     overflow-wrap: anywhere;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .about-links fa-icon {
@@ -44,13 +55,22 @@
     height: 30px;
     flex: 0 0 30px;
     place-items: center;
-    border-radius: 4px;
-    /* background: var(--cor-primaria); */
+    border-radius: 9px;
+    background: rgb(155 74 254 / 12%);
     color: var(--cor-primaria);
 }
 
 .about-links a:hover {
+    transform: translateX(4px);
+    border-color: rgb(190 139 255 / 28%);
+    background: rgb(155 74 254 / 8%);
     color: var(--cor-primaria);
+}
+
+.about-links a:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 4px;
 }
 
 @media (max-width: 640px) {
@@ -60,7 +80,8 @@
 
     .about-content {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 22px;
+        padding: 24px;
     }
 
     .about-copy {

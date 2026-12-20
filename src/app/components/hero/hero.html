@@ -1,25 +1,38 @@
 <section class="hero-section">
     <div class="hero">
+        <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Desenvolvedora front-end
+        </p>
+
         <div class="title">
-            <h1>Olá, eu sou a Lili.</h1>
+            <h1>Olá, eu sou a <span>Lili.</span></h1>
             <span class="detail1"></span>
         </div>
 
-        <p>
-            Transformando ideias em <br>
-            interfaces
+        <p class="hero-heading">
+            Transformando ideias em
+            <span>interfaces.</span>
         </p>
 
-        <button matButton type="button" class="contact">
+        <p class="hero-description">
+           Crio experiências digitais que unem criatividade, cuidado e tecnologia, com conhecimentos em back-end e banco de dados.
+        </p>
+
+        <a matButton href="#contato" class="contact">
             <fa-icon [icon]="faWhatsapp"></fa-icon>
-            Entrar em contato
+            Vamos conversar
             <fa-icon [icon]="faArrowRight"></fa-icon>
-        </button>
+        </a>
     </div>
 
     <div class="hero-image">
         <img src="/assets/me.png" alt="Ilustração da Lili">
+        <div class="hero-badge">
+            <span aria-hidden="true">&lt;/&gt;</span>
+            <span>Tecnologia que ganha forma</span>
+        </div>
     </div>
-    <span class="detail2"></span>
-    <span class="detail3"></span>
+    <span class="detail2" aria-hidden="true"></span>
+    <span class="detail3" aria-hidden="true"></span>
 </section>
